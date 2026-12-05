@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+tests/qa/out
+data/warroom.db
+data/cache/*.json
+*.mp4
+*.mov
+debug_scout.png
+vision_test.png
+.env
+.streamlit/secrets.toml

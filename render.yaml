@@ -1,0 +1,19 @@
+# One-click deploy on Render: New + > Blueprint > pick this repo
+services:
+  - type: web
+    name: ai-war-room
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: WR_LLM
+        value: "off"
+      - key: WR_DB
+        value: /tmp/warroom.db
+      - key: WR_MAX_VIDEO_MB
+        value: "60"
+      - key: WR_MAX_FRAMES
+        value: "48"
+      - key: WR_MAX_FRAME_W
+        value: "960"

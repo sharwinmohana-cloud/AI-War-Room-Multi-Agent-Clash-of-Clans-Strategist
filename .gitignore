@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Local runtime data
+logs/
+data/cache/*.json
+models/*.pt
+datasets/
+vision_test.png
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+data/warroom.db
+
+# Videos, screenshots and debug output
+*.mp4
+*.mov
+debug_scout.png
+tests/qa/out/

@@ -1,0 +1,29 @@
+{
+  "tag": "#SAMPLE", "name": "Demo Chief", "townHallLevel": 13,
+  "troops": [
+    {"name": "Barbarian", "level": 9, "village": "home"}, {"name": "Archer", "level": 9, "village": "home"},
+    {"name": "Giant", "level": 9, "village": "home"}, {"name": "Goblin", "level": 8, "village": "home"},
+    {"name": "Wall Breaker", "level": 9, "village": "home"}, {"name": "Balloon", "level": 9, "village": "home"},
+    {"name": "Wizard", "level": 9, "village": "home"}, {"name": "Healer", "level": 6, "village": "home"},
+    {"name": "Dragon", "level": 8, "village": "home"}, {"name": "P.E.K.K.A", "level": 8, "village": "home"},
+    {"name": "Baby Dragon", "level": 7, "village": "home"}, {"name": "Miner", "level": 7, "village": "home"},
+    {"name": "Electro Dragon", "level": 4, "village": "home"}, {"name": "Yeti", "level": 3, "village": "home"},
+    {"name": "Minion", "level": 9, "village": "home"}, {"name": "Hog Rider", "level": 10, "village": "home"},
+    {"name": "Valkyrie", "level": 8, "village": "home"}, {"name": "Golem", "level": 10, "village": "home"},
+    {"name": "Witch", "level": 5, "village": "home"}, {"name": "Lava Hound", "level": 5, "village": "home"},
+    {"name": "Bowler", "level": 5, "village": "home"}, {"name": "Ice Golem", "level": 5, "village": "home"},
+    {"name": "Headhunter", "level": 2, "village": "home"}
+  ],
+  "spells": [
+    {"name": "Lightning Spell", "level": 9, "village": "home"}, {"name": "Healing Spell", "level": 8, "village": "home"},
+    {"name": "Rage Spell", "level": 6, "village": "home"}, {"name": "Jump Spell", "level": 4, "village": "home"},
+    {"name": "Freeze Spell", "level": 7, "village": "home"}, {"name": "Clone Spell", "level": 5, "village": "home"},
+    {"name": "Invisibility Spell", "level": 3, "village": "home"}, {"name": "Poison Spell", "level": 7, "village": "home"},
+    {"name": "Earthquake Spell", "level": 5, "village": "home"}, {"name": "Haste Spell", "level": 5, "village": "home"},
+    {"name": "Skeleton Spell", "level": 6, "village": "home"}, {"name": "Bat Spell", "level": 5, "village": "home"}
+  ],
+  "heroes": [
+    {"name": "Barbarian King", "level": 70, "village": "home"}, {"name": "Archer Queen", "level": 70, "village": "home"},
+    {"name": "Grand Warden", "level": 45, "village": "home"}, {"name": "Royal Champion", "level": 20, "village": "home"}
+  ]
+}

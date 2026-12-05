@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI War Room</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+<link rel="stylesheet" href="game.css?v=2.0.3">
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <div class="cloud" style="top:7%;width:140px;animation-duration:95s;animation-delay:-20s"></div>
+  <div class="cloud" style="top:15%;width:200px;animation-duration:130s;animation-delay:-70s;opacity:.85"></div>
+  <div class="cloud" style="top:24%;width:110px;animation-duration:80s;animation-delay:-45s"></div>
+  <div class="cloud" style="top:11%;width:170px;animation-duration:150s;animation-delay:-120s;opacity:.8"></div>
+  <div class="hills"></div><div class="grass"></div>
+</div>
+
+<!-- ================= HUD ================= -->
+<header id="hud">
+  <button class="plate wood" id="plateBtn" title="Commander settings" style="cursor:pointer;border-radius:40px;">
+    <div class="th-shield" id="hudTh">13</div>
+    <div class="who"><b id="hudName">Commander</b><small id="hudSrc">demo player</small></div>
+  </button>
+  <div class="brand gold-type">AI War Room</div>
+  <div class="spacer"></div>
+  <div class="res" title="Gold"><span class="coin gold"></span><span id="hudGold">10.0M</span></div>
+  <div class="res" title="Elixir"><span class="coin elixir"></span><span id="hudElixir">3.0M</span></div>
+  <div class="res" title="Dark Elixir"><span class="coin dark"></span><span id="hudDark">120k</span></div>
+  <div class="gem off" id="aiGem" title="Local AI status"><i></i><span>Checking AI…</span></div>
+  <div class="res" style="min-width:0;font-size:.8rem" id="hudVer" title="Backend version">v?</div>
+</header>
+
+<!-- ================= SCREENS ================= -->
+<main id="screens">
+
+  <!-- Lobby -->
+  <section class="screen" id="scr-lobby">
+    <div class="lobby">
+      <div>
+        <h1 class="gold-type">AI WAR<br>ROOM</h1>
+        <p class="pitch">Five AI agents scout the enemy base, argue over the plan, check each other's work and call your spells live while you attack.</p>
+        <div class="cta">
+          <button class="btn green big" data-go="battle">⚔️ Battle</button>
+          <button class="btn big" id="lobbyDemo">🎮 Try the demo base</button>
+          <button class="btn gold big" id="lobbyShow">▶ Watch a demo</button>
+        </div>
+        <div class="council">
+          <div class="agent wood"><div class="m" data-mascot="scout"></div><div class="face">🔭</div><b>Hoot · Scout</b><span>Maps every defense and finds the weak side</span></div>
+          <div class="agent wood"><div class="m" data-mascot="tactician"></div><div class="face">🗡️</div><b>Rook · Tactician</b><span>Drafts the army, entry and spell timings</span></div>
+          <div class="agent wood"><div class="m" data-mascot="critic"></div><div class="face">🧐</div><b>Quill · Critic</b><span>Rejects anything the game won't allow</span></div>
+          <div class="agent wood"><div class="m" data-mascot="economist"></div><div class="face">💰</div><b>Bea · Economist</b><span>Keeps builders busy and heroes ready</span></div>
+          <div class="agent wood"><div class="m" data-mascot="chief"></div><div class="face">👑</div><b>Leo · Chief</b><span>Verifies, fact-checks and briefs you</span></div>
+        </div>
+      </div>
+      <div class="table-frame wood"><canvas id="lobbyMap" width="760" height="640"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Battle -->
+  <section class="screen hidden" id="scr-battle">
+    <div class="battle">
+      <div class="map-card wood">
+        <div class="map-bar">
+          <div class="title" id="mapTitle">War table</div>
+          <div class="seg" id="layerSeg">
+            <button data-layer="plan" class="on">🗺️ Plan</button><button data-layer="ground">🛡️ Ground danger</button><button data-layer="air">✈️ Air danger</button>
+          </div>
+          <button class="btn red small" id="raidOpen" disabled>▶ Raid mode</button>
+        </div>
+        <div class="map-wrap"><canvas id="map"></canvas><div class="map-hint" id="mapHint">Load a base to begin</div></div>
+      </div>
+
+      <div class="quest wood" id="quest">
+        <div class="steps">
+          <div class="stepchip now" id="st1">1 · Load a base</div>
+          <div class="stepchip" id="st2">2 · Mark the map</div>
+          <div class="stepchip" id="st3">3 · Get your plan</div>
+        </div>
+
+        <!-- step 1 -->
+        <div id="q-load">
+          <h2>Where's the enemy base?</h2>
+          <p class="muted">Drop a scouting video or a fully zoomed-out screenshot. The AI finds the best view, tags the defenses and lines up the map.</p>
+          <div class="grid2">
+            <button class="btn green" id="pickVideo">🎬 Scouting video</button>
+            <button class="btn" id="pickShot">🖼️ Screenshot</button>
+          </div>
+          <button class="btn wide" id="pickLive" style="margin-top:10px">📱 Live from emulator or phone mirror</button>
+          <div id="liveBox" class="hidden" style="margin-top:10px">
+            <div class="map-wrap" style="background:#000"><video id="liveVid" autoplay muted playsinline style="display:block;width:100%;max-height:300px"></video></div>
+            <p class="muted" style="margin:6px 0">Open the enemy base fully zoomed out in your emulator, then grab it.</p>
+            <div class="grid2"><button class="btn green" id="liveGrab">📸 Grab this view</button><button class="btn stone-btn" id="liveStop">■ Stop sharing</button></div>
+            <label class="toggle" style="margin-top:8px"><input type="checkbox" id="liveAuto" checked> Auto-scout right after grabbing</label>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn gold wide" id="useDemo">🎮 Use the demo base</button></div>
+          <div class="row" style="margin-top:10px"><span class="muted">AI scan:</span>
+            <div class="seg scanSeg"><button data-scan="fast">⚡ Fast · ~40 s</button><button data-scan="precise">🎯 Precise · 1–3 min</button></div></div>
+          <input type="file" id="fileVideo" accept="video/*" hidden>
+          <input type="file" id="fileShot" accept="image/*" hidden>
+          <div id="loadStatus" class="muted" style="margin-top:10px"></div>
+        </div>
+
+        <!-- step 2 -->
+        <div id="q-mark" class="hidden">
+          <div class="row"><h2 style="margin-right:auto">Mark the map</h2>
+            <button class="btn small stone-btn" id="changeBase">🔁 Change base</button></div>
+          <div id="markCorners">
+            <p class="muted">Click the 4 tips of the grass diamond (not the walls): top, right, bottom, then left.</p>
+            <div class="row" style="margin-bottom:8px"><div class="seg scanSeg"><button data-scan="fast">⚡ Fast</button><button data-scan="precise">🎯 Precise</button></div></div>
+            <div class="row">
+              <button class="btn green" id="autoScout">🤖 Let AI scout it</button>
+              <button class="btn small stone-btn" id="undoCorner">↩ Undo corner</button>
+            </div>
+          </div>
+          <div id="markTags" class="hidden">
+            <p class="muted">Tap a type, then click it on the map. Click a tag again to remove it. ✋ = the AI can't see this type (hidden until triggered, or too new): tag it by hand.</p>
+            <div id="confLegend" class="parch hidden" style="padding:6px 10px;margin-bottom:8px;font-size:.85rem"></div>
+            <div class="palette" id="palette"></div>
+            <div class="parch" style="padding:8px 10px;margin-top:10px">
+              <div class="row" style="gap:6px"><b style="font-family:var(--display);font-weight:400;margin-right:auto">📐 Map fit</b>
+                <button class="btn small stone-btn" data-fit="smaller" title="Smaller">➖</button><button class="btn small stone-btn" data-fit="bigger" title="Bigger">➕</button>
+                <button class="btn small stone-btn" data-fit="left" title="Move left">⬅</button><button class="btn small stone-btn" data-fit="right" title="Move right">➡</button>
+                <button class="btn small stone-btn" data-fit="up" title="Move up">⬆</button><button class="btn small stone-btn" data-fit="down" title="Move down">⬇</button></div>
+              <div class="muted" style="font-size:.8rem;margin-top:4px">The white diamond should sit on the grass edge around the whole village. Nudge it if it doesn't; your tags stay where they are.</div>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <button class="btn small stone-btn" id="undoTag">↩ Undo</button>
+              <button class="btn small stone-btn" id="clearTags">🧹 Clear tags</button>
+              <button class="btn small stone-btn" id="recorner">📐 Redo corners</button>
+            </div>
+          </div>
+          <div id="tagNeed" class="warn hidden" style="margin-top:8px"></div>
+        </div>
+
+        <!-- step 3 -->
+        <div id="q-plan" class="hidden">
+          <div class="grid2">
+            <button class="btn green big wide" id="makePlan" style="font-size:1.25rem">⚔️ Make my plan</button>
+            <button class="btn wide" id="runTour">🏆 Tournament</button>
+          </div>
+          <button class="btn stone-btn small wide" id="runGuard" style="margin-top:8px">🧪 Test the guardrails: send Quill a broken plan</button>
+          <p class="muted" style="margin:6px 0 0">The council debates live (20–60 s with the local AI). The tournament compares three armies instantly.</p>
+        </div>
+
+        <div id="council" class="hidden">
+          <div class="councilbar" id="councilBar" style="margin-bottom:10px"></div>
+          <details class="fold parch" open style="background:rgba(0,0,0,.25);border-color:var(--ink)">
+            <summary>🧠 The council's debate</summary>
+            <div><div class="debate" id="debate"></div></div>
+          </details>
+        </div>
+
+        <div id="tourBox" class="hidden"><h2 style="margin-bottom:12px">🏆 Tournament</h2><div id="tourLessons"></div><div class="tour" id="tour"></div></div>
+
+        <div id="planBox" class="hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Defend -->
+  <section class="screen hidden" id="scr-defend">
+    <div class="battle">
+      <div class="map-card wood">
+        <div class="map-bar"><div class="title">Your base, through an attacker's eyes</div></div>
+        <div class="map-wrap"><canvas id="defMap"></canvas><div class="map-hint" id="defHint">Mark your own base in Battle, then come back</div></div>
+      </div>
+      <div class="quest wood">
+        <h2>🛡️ Defend my base</h2>
+        <p class="muted">The Scout attacks your base from all 8 sides, finds the easiest way in, then tests moving your defenses. It only keeps moves it can verify make that path harder.</p>
+        <button class="btn green big wide" id="runDefend">🛡️ Find my weak spot</button>
+        <div id="defOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Village -->
+  <section class="screen hidden" id="scr-village">
+    <div class="village">
+      <div class="quest wood">
+        <h2>🏗️ Plan upgrades</h2>
+        <p class="muted">Tell the Economist what your builders are doing and when war is coming. Heroes are never asleep on war day, and nothing starts before you can afford it.</p>
+        <div class="grid2">
+          <label class="f">Builders<input class="in" type="number" id="vBuilders" min="2" max="7" value="6"></label>
+          <label class="f">Lab busy for (hours)<input class="in" type="number" id="vLab" min="0" value="0"></label>
+        </div>
+        <label class="f">Builder busy times (hours, comma separated)<input class="in" id="vBusy" value="0, 3, 3, 40, 70, 100"></label>
+        <div class="grid2">
+          <label class="f">War
+            <select class="in" id="vWar"><option value="none">No war</option><option value="one">One war (24 h)</option><option value="cwl" selected>Clan War League (7 days)</option></select></label>
+          <label class="f">Battle day starts in (hours)<input class="in" type="number" id="vWarStart" min="0" value="12"></label>
+        </div>
+        <h3>💰 Your loot</h3>
+        <table class="grid">
+          <tr><th></th><th>Have</th><th>Per hour</th><th>Storage</th></tr>
+          <tr><td>🟡 Gold</td><td><input class="in" id="lgH" type="number" value="10000000"></td><td><input class="in" id="lgI" type="number" value="250000"></td><td><input class="in" id="lgC" type="number" value="12000000"></td></tr>
+          <tr><td>🟣 Elixir</td><td><input class="in" id="leH" type="number" value="3000000"></td><td><input class="in" id="leI" type="number" value="250000"></td><td><input class="in" id="leC" type="number" value="12000000"></td></tr>
+          <tr><td>⚫ Dark</td><td><input class="in" id="ldH" type="number" value="120000"></td><td><input class="in" id="ldI" type="number" value="2000"></td><td><input class="in" id="ldC" type="number" value="350000"></td></tr>
+        </table>
+        <div class="row"><h3 style="margin-right:auto">📝 Upgrade queue</h3><button class="btn small" id="addUp">＋ Add</button></div>
+        <table class="grid" id="upTable"><thead><tr><th>Upgrade</th><th>Hours</th><th>Prio</th><th>Who</th><th>Cost</th><th>Paid in</th><th></th></tr></thead><tbody></tbody></table>
+        <button class="btn green big wide" id="runSchedule">🗓️ Plan my upgrades</button>
+      </div>
+      <div id="vOut" class="quest wood"><h2>Your schedule</h2><p class="muted">Press "Plan my upgrades" to see who builds what, when, and what each upgrade waits for.</p></div>
+    </div>
+  </section>
+
+  <!-- Memory -->
+  <section class="screen hidden" id="scr-memory">
+    <div class="quest wood">
+      <div class="row"><h2 style="margin-right:auto">📚 War Room memory</h2><button class="btn small" id="memRefresh">🔄 Refresh</button></div>
+      <p class="muted">Every plan and every raid result you save. The Tactician reads these lessons, and the Tournament scores strategies on what actually happened.</p>
+      <div id="memOut"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= ADVISOR ================= -->
+<button class="btn gold" id="advisorBtn" title="Ask Leo, your War Room advisor"><span data-mascot="chief" data-size="70"></span><span class="ping"></span></button>
+<div id="advisor" class="parch hidden">
+  <div class="head"><span data-mascot="chief" data-size="46"></span><h3 class="out">Ask Leo</h3><button class="btn small stone-btn" id="advisorClose" aria-label="Close">✕</button></div>
+  <div class="log" id="chatLog"></div>
+  <div class="chipsq" id="chips"></div>
+  <form class="row" id="chatForm" style="flex-wrap:nowrap"><input class="in" id="chatIn" placeholder="Ask about the game, your plan or your upgrades" autocomplete="off"><button class="btn green small" type="submit">Ask</button></form>
+</div>
+
+<!-- ================= RAID ================= -->
+<div id="raid" class="hidden">
+  <div class="top">
+    <div class="clock gold-type" id="rClock">3:00</div>
+    <div class="spacer"></div>
+    <label class="toggle out"><input type="checkbox" id="rVoice" checked> 🔊 Voice</label>
+    <button class="btn stone-btn" id="rClose">✕ Close</button>
+  </div>
+  <div style="display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:6px;min-height:0">
+    <div class="cue out" id="rCue">Ready when you are</div>
+    <div class="next" id="rNext"></div>
+    <div id="rChange"></div>
+    <div class="stage" style="position:relative"><canvas id="raidMap" width="980" height="620"></canvas><span class="raid-chief" id="raidChief" data-mascot="chief" data-size="110"></span></div>
+  </div>
+  <div class="livebar hidden" id="liveBar">
+    <span class="out" style="font-size:1rem">Tap what happens:</span>
+    <button class="btn small red" data-ev="defense_down">💥 Defense down</button>
+    <button class="btn small" data-ev="hero_down">💀 Hero down</button>
+    <button class="btn small" data-ev="push_stalled">🐢 Push stalled</button>
+    <button class="btn small" data-ev="cc_out">🛡️ Castle troops out</button>
+    <div class="pickrow hidden" id="livePick"></div>
+  </div>
+  <div class="foot">
+    <button class="btn red big" id="rStart">▶ Start raid</button>
+    <button class="btn big" id="rPreview">🎬 Preview 4×</button>
+    <button class="btn stone-btn big" id="rStop">■ Stop</button>
+  </div>
+</div>
+
+<!-- ================= MODAL (commander settings) ================= -->
+<div id="modal" class="hidden"><div class="box wood" id="modalBox"></div></div>
+<div id="toast" class="parch hidden"></div>
+
+<!-- ================= DOCK ================= -->
+<nav id="dock"><div class="stone">
+  <button class="dockbtn on" data-go="lobby"><span>🏰</span><b>Home</b></button>
+  <button class="dockbtn" data-go="battle"><span>⚔️</span><b>Attack</b></button>
+  <button class="dockbtn" data-go="defend"><span>🛡️</span><b>Defend</b></button>
+  <button class="dockbtn" data-go="village"><span>🏗️</span><b>Village</b></button>
+  <button class="dockbtn" data-go="memory"><span>📚</span><b>Memory</b></button>
+  <button class="dockbtn" id="dockSettings"><span>⚙️</span><b>Commander</b></button>
+</div></nav>
+
+<script src="mascots.js?v=2.0.3"></script>
+<script src="map.js?v=2.0.3"></script>
+<script src="app.js?v=2.0.3"></script>
+</body>
+</html>

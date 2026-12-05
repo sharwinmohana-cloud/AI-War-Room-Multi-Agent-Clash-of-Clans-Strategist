@@ -1,0 +1,65 @@
+{
+  "_note": "VERIFY every number against the current game before the demo. Ranges/radii in tiles. Edit freely; code reads this file.",
+  "map_tiles": 44,
+  "defenses": {
+    "town_hall":      {"size": 4, "min": 0,   "max": 0,    "targets": "none",   "priority": 5, "color": [200, 200, 200]},
+    "clan_castle":    {"size": 3, "min": 0,   "max": 12,   "targets": "both",   "priority": 4, "color": [180, 120, 255], "note": "troop trigger radius"},
+    "cannon":         {"size": 3, "min": 0,   "max": 9,    "targets": "ground", "priority": 1, "color": [90, 90, 90]},
+    "archer_tower":   {"size": 3, "min": 0,   "max": 10,   "targets": "both",   "priority": 1, "color": [60, 160, 60]},
+    "mortar":         {"size": 3, "min": 4,   "max": 11,   "targets": "ground", "priority": 2, "color": [70, 70, 140]},
+    "air_defense":    {"size": 3, "min": 0,   "max": 10,   "targets": "air",    "priority": 4, "color": [40, 40, 220]},
+    "wizard_tower":   {"size": 3, "min": 0,   "max": 7,    "targets": "both",   "priority": 3, "color": [200, 80, 200]},
+    "air_sweeper":    {"size": 2, "min": 1,   "max": 15,   "targets": "air",    "priority": 2, "color": [200, 200, 60]},
+    "hidden_tesla":   {"size": 2, "min": 0,   "max": 7,    "targets": "both",   "priority": 3, "color": [220, 220, 0]},
+    "bomb_tower":     {"size": 3, "min": 0,   "max": 6,    "targets": "ground", "priority": 2, "color": [60, 60, 200]},
+    "x_bow":          {"size": 3, "min": 0,   "max": 11.5, "targets": "both",   "priority": 4, "color": [130, 60, 200], "note": "11.5 ground mode / 7.5 ground+air mode"},
+    "inferno_tower":  {"size": 2, "min": 0,   "max": 9,    "targets": "both",   "priority": 5, "color": [0, 80, 255]},
+    "eagle_artillery":{"size": 4, "min": 7,   "max": 50,   "targets": "both",   "priority": 5, "color": [0, 140, 255]},
+    "scattershot":    {"size": 3, "min": 3,   "max": 10,   "targets": "both",   "priority": 5, "color": [0, 0, 255]},
+    "monolith":       {"size": 2, "min": 0,   "max": 11,   "targets": "both",   "priority": 5, "color": [120, 0, 120]},
+    "spell_tower":    {"size": 2, "min": 0,   "max": 8,    "targets": "both",   "priority": 3, "color": [255, 120, 180], "note": "VERIFY"},
+    "multi_archer_tower": {"size": 3, "min": 0, "max": 10, "targets": "both",   "priority": 3, "color": [40, 200, 120], "note": "VERIFY"},
+    "ricochet_cannon":{"size": 3, "min": 0,   "max": 9,    "targets": "ground", "priority": 3, "color": [80, 80, 80],  "note": "VERIFY"}
+  },
+  "troops": {
+    "barbarian": {"space": 1, "air": false}, "archer": {"space": 1, "air": false},
+    "giant": {"space": 5, "air": false}, "goblin": {"space": 1, "air": false},
+    "wall_breaker": {"space": 2, "air": false}, "balloon": {"space": 5, "air": true},
+    "wizard": {"space": 4, "air": false}, "healer": {"space": 14, "air": true},
+    "dragon": {"space": 20, "air": true}, "pekka": {"space": 25, "air": false},
+    "baby_dragon": {"space": 10, "air": true}, "miner": {"space": 6, "air": false},
+    "electro_dragon": {"space": 30, "air": true}, "yeti": {"space": 18, "air": false},
+    "dragon_rider": {"space": 25, "air": true}, "electro_titan": {"space": 32, "air": false},
+    "root_rider": {"space": 20, "air": false}, "minion": {"space": 2, "air": true},
+    "hog_rider": {"space": 5, "air": false}, "valkyrie": {"space": 8, "air": false},
+    "golem": {"space": 30, "air": false}, "witch": {"space": 12, "air": false},
+    "lava_hound": {"space": 30, "air": true}, "bowler": {"space": 6, "air": false},
+    "ice_golem": {"space": 15, "air": false}, "headhunter": {"space": 6, "air": false},
+    "apprentice_warden": {"space": 20, "air": false}
+  },
+  "spells": {
+    "lightning": {"space": 1, "radius": 2},  "healing": {"space": 2, "radius": 5},
+    "rage": {"space": 2, "radius": 5},       "jump": {"space": 2, "radius": 3.5},
+    "freeze": {"space": 1, "radius": 3.5},   "clone": {"space": 3, "radius": 3.5},
+    "invisibility": {"space": 1, "radius": 4}, "recall": {"space": 2, "radius": 4},
+    "poison": {"space": 1, "radius": 4},     "earthquake": {"space": 1, "radius": 4},
+    "haste": {"space": 1, "radius": 4},      "skeleton": {"space": 1, "radius": 3.5},
+    "bat": {"space": 1, "radius": 3.5},      "overgrowth": {"space": 2, "radius": 4}
+  },
+  "heroes": ["barbarian_king", "archer_queen", "grand_warden", "royal_champion", "minion_prince"],
+  "capacity_by_th": {
+    "9":  {"army": 220, "spells": 9},  "10": {"army": 240, "spells": 11},
+    "11": {"army": 260, "spells": 11}, "12": {"army": 280, "spells": 11},
+    "13": {"army": 300, "spells": 11}, "14": {"army": 300, "spells": 11},
+    "15": {"army": 320, "spells": 11}, "16": {"army": 320, "spells": 11},
+    "17": {"army": 340, "spells": 11}
+  },
+  "army_templates": {
+    "hybrid": {"style": "ground", "troops": {"hog_rider": 0.45, "miner": 0.40, "healer": 0.0, "baby_dragon": 0.10, "wall_breaker": 0.05},
+               "spells": {"healing": 2, "rage": 1, "freeze": 2, "poison": 1}},
+    "dragon_rider": {"style": "air", "troops": {"dragon_rider": 0.6, "balloon": 0.2, "minion": 0.1, "baby_dragon": 0.1},
+                     "spells": {"rage": 2, "freeze": 2, "lightning": 3}},
+    "pekka_smash": {"style": "ground", "troops": {"pekka": 0.45, "bowler": 0.25, "wizard": 0.2, "wall_breaker": 0.1},
+                    "spells": {"rage": 2, "freeze": 2, "earthquake": 1, "healing": 1}}
+  }
+}

@@ -1,0 +1,12 @@
+# Local extras: tests, the Streamlit backup UI, browser QA, detector training
+-r requirements.txt
+httpx>=0.27
+pytest>=8.0
+streamlit>=1.36
+streamlit-image-coordinates>=0.1.9
+pandas>=2.0
+altair>=5.0
+# optional
+# playwright>=1.44        # tests/qa/qa_ui.py  (then: playwright install chromium)
+# ultralytics>=8.3        # detector training on a GPU
+# mss>=9.0                # screen capture helper

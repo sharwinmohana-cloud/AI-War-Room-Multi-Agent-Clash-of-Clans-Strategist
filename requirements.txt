@@ -1,0 +1,8 @@
+# Runtime: the FastAPI backend + game UI (this is all the cloud server installs)
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+python-multipart>=0.0.9
+pydantic>=2.5,<3
+requests>=2.31
+numpy>=1.26,<3
+opencv-python-headless>=4.9,<5

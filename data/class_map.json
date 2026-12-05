@@ -1,0 +1,21 @@
+{
+  "_note": "Map the dataset's class names (left) to our defense types (right). Edit after downloading the Roboflow dataset.",
+  "Inferno Tower": "inferno_tower",
+  "inferno": "inferno_tower",
+  "Air Defense": "air_defense",
+  "air-defense": "air_defense",
+  "Scattershot": "scattershot",
+  "Eagle Artillery": "eagle_artillery",
+  "X-Bow": "x_bow",
+  "xbow": "x_bow",
+  "Wizard Tower": "wizard_tower",
+  "Archer Tower": "archer_tower",
+  "Cannon": "cannon",
+  "Mortar": "mortar",
+  "Air Sweeper": "air_sweeper",
+  "Bomb Tower": "bomb_tower",
+  "Hidden Tesla": "hidden_tesla",
+  "Clan Castle": "clan_castle",
+  "Town Hall": "town_hall",
+  "Monolith": "monolith"
+}
